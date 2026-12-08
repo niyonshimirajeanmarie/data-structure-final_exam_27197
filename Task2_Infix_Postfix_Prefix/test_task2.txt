@@ -1,0 +1,119 @@
+====================================================================
+  SCIENTIFIC CALCULATOR: INFIX TO POSTFIX / PREFIX CONVERTER
+  Data Structures & Algorithms - Task 2 Implementation
+  Student: NIYONSHIMIRA Jean Marie | ID: 27197 | Group B
+====================================================================
+
+
+********************************************************************
+  PART 2: AUTOMATED EXECUTION & VERIFICATION OF TASK 2 QUESTIONS
+********************************************************************
+
+[Question 2.a] Array-based Stack ADT Verification:
+  1. stack_init() executed.
+  2. stack_is_empty()? -> TRUE (empty)
+  3. stack_is_full()?  -> FALSE
+  4. Pushing elements: 'X', 'Y', 'Z'...
+  5. stack_peek() -> 'Z' (top element intact)
+  6. stack_pop()  -> 'Z' removed from top
+  7. Current Stack State: [X, Y]
+>> Stack ADT operations verified successfully!
+
+[Question 2.b] Infix to Postfix Conversion:
+Infix Expression : (A + B) * C - D / E
+
+========================================================================================
+  STEP-BY-STEP STACK TRACE TABLE: Infix to Postfix for (A + B) * C - D / E
+========================================================================================
+| Step | Token | Action Performed                 | Stack Contents   | Current Output       |
++------+-------+----------------------------------+------------------+----------------------+
+| 1    | (     | Push '(' onto stack              | [(]              |                      |
+| 2    | A     | Append operand to output         | [(]              | A                    |
+| 3    | +     | Push operator '+'                | [(, +]           | A                    |
+| 4    | B     | Append operand to output         | [(, +]           | A B                  |
+| 5    | )     | Pop operator '+' to output       | [(]              | A B +                |
+| 6    | )     | Discard matching '(' from stack  | []               | A B +                |
+| 7    | *     | Push operator '*'                | [*]              | A B +                |
+| 8    | C     | Append operand to output         | [*]              | A B + C              |
+| 9    | -     | Pop higher/equal op '*'          | []               | A B + C *            |
+| 10   | -     | Push operator '-'                | [-]              | A B + C *            |
+| 11   | D     | Append operand to output         | [-]              | A B + C * D          |
+| 12   | /     | Push operator '/'                | [-, /]           | A B + C * D          |
+| 13   | E     | Append operand to output         | [-, /]           | A B + C * D E        |
+| 14   | <EOF> | Pop remaining operator '/'       | [-]              | A B + C * D E /      |
+| 15   | <EOF> | Pop remaining operator '-'       | []               | A B + C * D E / -    |
++------+-------+----------------------------------+------------------+----------------------+
+
+>> Resulting Postfix Expression : A B + C * D E / -
+
+[Question 2.c] Infix to Prefix Conversion:
+Infix Expression : (A + B) * C - D / E
+
+========================================================================================
+  STEP-BY-STEP STACK TRACE TABLE: Infix to Prefix (Reversal Method Trace)
+========================================================================================
+| Step | Token | Action Performed                 | Stack Contents   | Current Output       |
++------+-------+----------------------------------+------------------+----------------------+
+| 1    | E     | Append operand to reversed stream | []               | E                    |
+| 2    | /     | Push op '/'                      | [/]              | E                    |
+| 3    | D     | Append operand to reversed stream | [/]              | E D                  |
+| 4    | -     | Pop op '/' (prefix precedence)   | []               | E D /                |
+| 5    | -     | Push op '-'                      | [-]              | E D /                |
+| 6    | C     | Append operand to reversed stream | [-]              | E D / C              |
+| 7    | *     | Push op '*'                      | [-, *]           | E D / C              |
+| 8    | (     | Push swapped '('                 | [-, *, (]        | E D / C              |
+| 9    | B     | Append operand to reversed stream | [-, *, (]        | E D / C B            |
+| 10   | +     | Push op '+'                      | [-, *, (, +]     | E D / C B            |
+| 11   | A     | Append operand to reversed stream | [-, *, (, +]     | E D / C B A          |
+| 12   | )     | Pop operator '+'                 | [-, *, (]        | E D / C B A +        |
+| 13   | )     | Discard swapped '('              | [-, *]           | E D / C B A +        |
+| 14   | <EOF> | Pop remaining op '*'             | [-]              | E D / C B A + *      |
+| 15   | <EOF> | Pop remaining op '-'             | []               | E D / C B A + * -    |
++------+-------+----------------------------------+------------------+----------------------+
+
+>> Resulting Prefix Expression  : - * + A B C / D E
+
+[Question 2.d] Postfix Expression Evaluation:
+Postfix Expression : 8 4 2 * + 6 -
+
+========================================================================================
+  STEP-BY-STEP STACK TRACE TABLE: Postfix Evaluation Steps (8 4 2 * + 6 -)
+========================================================================================
+| Step | Token | Action Performed                 | Stack Contents   | Current Output       |
++------+-------+----------------------------------+------------------+----------------------+
+| 1    | 8     | Push operand 8                   | [8]              | -                    |
+| 2    | 4     | Push operand 4                   | [8, 4]           | -                    |
+| 3    | 2     | Push operand 2                   | [8, 4, 2]        | -                    |
+| 4    | *     | Pop 2, 4 -> 4 * 2 = 8            | [8, 8]           | Intermediate: 8      |
+| 5    | +     | Pop 8, 8 -> 8 + 8 = 16           | [16]             | Intermediate: 16     |
+| 6    | 6     | Push operand 6                   | [16, 6]          | -                    |
+| 7    | -     | Pop 6, 16 -> 16 - 6 = 10         | [10]             | Intermediate: 10     |
++------+-------+----------------------------------+------------------+----------------------+
+
+>> Final Evaluated Result = 10.00
+
+[Question 2.e] Edge-Case Handling & Robustness Verification:
+1. Stack Underflow Defense:
+  - Attempting to pop from an empty stack...
+  - Returned Status: SAFE (Underflow Intercepted) (STACK_ERR_UNDERFLOW = 1)
+  - Evaluator Behavior: If an expression has insufficient operands (e.g. '8 +'), evaluate_postfix() catches underflow and halts safely.
+
+2. Stack Overflow Defense:
+  - Pushed 64 elements up to STACK_CAPACITY.
+  - is_full()? -> TRUE
+  - Attempting to push 1 more element...
+  - Returned Status: SAFE (Overflow Intercepted) (STACK_ERR_OVERFLOW = 2)
+  - System state: No buffer overflow, no stack smashing, memory integrity preserved.
+
+3. Division by Zero Defense:
+  - Evaluating illegal expression: "10 0 /"
+  - Returned Status: SAFE (Division by Zero Trapped) (STACK_ERR_DIV_ZERO = 3)
+  - System state: Caught before CPU executes arithmetic division, preventing SIGFPE / crash.
+
+4. Unary Minus & Multi-Digit Number Verification:
+  - Infix   : (-12 + 4) * 3
+  - Postfix : 12 ~ 4 + 3 *
+  - Prefix  : * + ~ 12 4 3
+  - Result  : -24.00 (Expected: -24.00)
+********************************************************************
+

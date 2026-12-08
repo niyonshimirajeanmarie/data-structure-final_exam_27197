@@ -1,0 +1,120 @@
+====================================================================
+  SMART AGRICULTURE MONITORING SYSTEM - MOISTURE RULE COMPILER (AST)
+  Data Structures & Algorithms - Task 1 Implementation
+  Student: NIYONSHIMIRA Jean Marie | ID: 27197 | Group B
+====================================================================
+
+
+********************************************************************
+  PART 1: AUTOMATED EXECUTION & VERIFICATION OF TASK 1 QUESTIONS
+********************************************************************
+
+[Question 1.a] Constructing Binary Expression Tree (AST)
+Irrigation Rule: (moisture < 35 || dry_soil == 1) && !soil_wet
+>> AST successfully constructed in memory!
+
+[Question 1.b] Binary Tree Traversals:
+  1. Pre-order Traversal  : && || < moisture 35 == dry_soil 1 ! soil_wet 
+  2. In-order Traversal   : (((moisture < 35) || (dry_soil == 1)) && !soil_wet)
+  3. Post-order Traversal : moisture 35 < dry_soil 1 == || soil_wet ! && 
+
+Indented AST Tree Layout (Matching UI Panel):
+--------------------------------------------------------------
+OP(&&)
+
+|- OP(||)
+
+|  |- OP(<)
+
+|  |  |- COND(moisture)
+
+|  |  \- VAL(35)
+
+|  \- OP(==)
+
+|     |- COND(dry_soil)
+
+|     \- VAL(1)
+
+\- OP(!)
+
+   \- COND(soil_wet)
+
+--------------------------------------------------------------
+
+[Question 1.c] Evaluation with Scenario Sensor Readings:
++----------------------+------------+
+| Condition / Variable | Value      |
++----------------------+------------+
+| moisture             | 32         |
+| dry_soil             | 0          |
+| soil_wet             | 0          |
++----------------------+------------+
+Evaluation Steps:
+  1. moisture < 35   -> (32 < 35)  = 1 (TRUE)
+  2. dry_soil == 1   -> (0 == 1)   = 0 (FALSE)
+  3. (1 || 0)        -> Disjunction = 1 (TRUE)
+  4. !soil_wet       -> !(0)        = 1 (TRUE)
+  5. (1 && 1)        -> Conjunction = 1 (TRUE)
+
+>> Evaluation Result Value : 1
+>> Irrigation Decision     : TRUE (1) -> [IRRIGATION NEEDED - PUMP ON]
+
+[Question 1.d] Tree Metrics:
+  - Total Number of Nodes : 10
+  - Height of the Tree   : 4 levels
+
+Intermediate Representations (TAC & Stack VM Output):
+--------------------------------------------------------------
+t1 = moisture(32) < 35
+
+t2 = dry_soil(0) == 1
+
+t3 = t1 || t2
+
+t4 = !soil_wet(0)
+
+t5 = t3 && t4
+
+RESULT t5
+
+LOAD_COND moisture [32]
+
+PUSH_VAL 35
+
+CMP_LT
+
+LOAD_COND dry_soil [0]
+
+PUSH_VAL 1
+
+CMP_EQ
+
+OR_COND
+
+LOAD_COND soil_wet [0]
+
+NOT_COND
+
+AND_COND
+
+HALT
+
+--------------------------------------------------------------
+
+[Question 1.e] Demonstration of Error Handling Robustness:
+Case 1: Handling Invalid Expression Syntax (e.g., '(moisture < 35')
+  Parsing input: "(moisture < 35"
+  >> Caught Expected Syntax Error: Syntax error at column 15: Missing closing parenthesis ')' (near '<EOF>')
+  >> Status: Handled gracefully without crash or memory leak.
+
+Case 2: Handling Unrecognized Condition Name (e.g., 'rain_level > 5')
+  Parsing input: "rain_level > 5"
+  Evaluating with standard environment (which lacks 'rain_level')...
+  >> Caught Unbound Identifier Error: Variable 'rain_level' is not bound in sensor environment!
+  >> Status: Safe failure prevented arbitrary hardware actuation.
+
+Cleaning up scenario AST heap memory via ast_destroy()...
+>> Heap successfully cleaned! All nodes deallocated.
+********************************************************************
+
