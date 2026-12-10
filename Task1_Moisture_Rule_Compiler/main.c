@@ -17,6 +17,13 @@ static void print_banner(void) {
     printf("====================================================================\n\n");
 }
 
+static void print_without_cr(const char *s) {
+    if (!s) return;
+    for (const char *p = s; *p; p++) {
+        if (*p != '\r') putchar(*p);
+    }
+}
+
 static void run_automated_task1_questions(void) {
     printf("\n********************************************************************\n");
     printf("  PART 1: AUTOMATED EXECUTION & VERIFICATION OF TASK 1 QUESTIONS\n");
@@ -46,7 +53,7 @@ static void run_automated_task1_questions(void) {
     printf("--------------------------------------------------------------\n");
     char tree_buf[2048];
     ast_format_tree_str(root, tree_buf, sizeof(tree_buf));
-    printf("%s", tree_buf);
+    print_without_cr(tree_buf);
     printf("--------------------------------------------------------------\n\n");
 
     /* (c) Evaluation with moisture = 32, dry_soil = 0, soil_wet = 0 */
@@ -89,7 +96,7 @@ static void run_automated_task1_questions(void) {
     printf("--------------------------------------------------------------\n");
     char tac_vm_buf[2048];
     ast_generate_tac_vm_str(root, &env, tac_vm_buf, sizeof(tac_vm_buf));
-    printf("%s", tac_vm_buf);
+    print_without_cr(tac_vm_buf);
     printf("--------------------------------------------------------------\n\n");
 
     /* (e) Robust Error Handling Evidence */

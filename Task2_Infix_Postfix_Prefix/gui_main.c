@@ -64,7 +64,7 @@ static void handle_convert(bool also_evaluate) {
                 if (val == (long)val) snprintf(res_str, sizeof(res_str), "%ld (direct postfix eval)", (long)val);
                 else snprintf(res_str, sizeof(res_str), "%.2f (direct postfix eval)", val);
                 set_ctrl_text(hPostfixOut, infix);
-                set_ctrl_text(hPrefixOut, "—");
+                set_ctrl_text(hPrefixOut, "-");
                 set_ctrl_text(hResultOut, res_str);
                 trace_format_str(&trace_eval, trace_buf, sizeof(trace_buf));
                 set_ctrl_text(hStepsOut, trace_buf);

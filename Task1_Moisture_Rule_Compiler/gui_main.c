@@ -106,7 +106,7 @@ static void evaluate_current_rule(void) {
     char res_buf[256];
     if (err == AST_SUCCESS) {
         snprintf(res_buf, sizeof(res_buf),
-                 "%d (%s) — %s  |  Nodes: %d  |  Height: %d",
+                 "%d (%s) - %s  |  Nodes: %d  |  Height: %d",
                  result,
                  result ? "TRUE" : "FALSE",
                  result ? "IRRIGATION NEEDED" : "NO IRRIGATION",

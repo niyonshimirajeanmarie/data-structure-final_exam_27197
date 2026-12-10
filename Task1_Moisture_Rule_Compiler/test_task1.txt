@@ -21,25 +21,15 @@ Irrigation Rule: (moisture < 35 || dry_soil == 1) && !soil_wet
 Indented AST Tree Layout (Matching UI Panel):
 --------------------------------------------------------------
 OP(&&)
-
 |- OP(||)
-
 |  |- OP(<)
-
 |  |  |- COND(moisture)
-
 |  |  \- VAL(35)
-
 |  \- OP(==)
-
 |     |- COND(dry_soil)
-
 |     \- VAL(1)
-
 \- OP(!)
-
    \- COND(soil_wet)
-
 --------------------------------------------------------------
 
 [Question 1.c] Evaluation with Scenario Sensor Readings:
@@ -67,39 +57,22 @@ Evaluation Steps:
 Intermediate Representations (TAC & Stack VM Output):
 --------------------------------------------------------------
 t1 = moisture(32) < 35
-
 t2 = dry_soil(0) == 1
-
 t3 = t1 || t2
-
 t4 = !soil_wet(0)
-
 t5 = t3 && t4
-
 RESULT t5
-
 LOAD_COND moisture [32]
-
 PUSH_VAL 35
-
 CMP_LT
-
 LOAD_COND dry_soil [0]
-
 PUSH_VAL 1
-
 CMP_EQ
-
 OR_COND
-
 LOAD_COND soil_wet [0]
-
 NOT_COND
-
 AND_COND
-
 HALT
-
 --------------------------------------------------------------
 
 [Question 1.e] Demonstration of Error Handling Robustness:
