@@ -3,19 +3,9 @@
 **Student Name:** NIYONSHIMIRA Jean Marie  
 **Student ID:** 27197  
 **Group:** Group B  
-**Submission Email:** ericbyiringiro25@gmail.com  
-**Project Directory (This PC):** `C:\Users\USER\Desktop\Datastricure`
 
-> Note: This `README.md` is kept **outside** `Group_B_27197.zip` as your local guide for building and running the project on this PC.
 
----
 
-## Files Ready for Submission
-
-- **Compressed Archive to Submit:** `Group_B_27197.zip`
-- **Technical Report (Black-only PDF):** `Group_B_27197_Technical_Report.pdf` (located both outside the zip here and inside `Group_B_27197.zip`)
-
----
 
 ## How to Build & Run on This PC
 
