@@ -1,4 +1,4 @@
-====================================================================
+﻿====================================================================
   SCIENTIFIC CALCULATOR: INFIX TO POSTFIX / PREFIX CONVERTER
   Data Structures & Algorithms - Task 2 Implementation
   Student: NIYONSHIMIRA Jean Marie | ID: 27197 | Group B

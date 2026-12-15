@@ -1,16 +1,3 @@
-/**
- * ============================================================================
- * Course: DATA STRUCTURES AND ALGORITHMS
- * Task 1: Moisture Rule Compiler (Binary Tree AST) - Native Win32 Desktop UI
- * Student: NIYONSHIMIRA Jean Marie (ID: 27197) | Group B
- * ============================================================================
- * Matches the required GUI layout from the assignment specification:
- *   - Moisture Rule input + Values (opt) input
- *   - [Compile AST]  [Evaluate]  [Clear] buttons
- *   - Pre-order, In-order, Post-order, and Result (with Nodes & Height)
- *   - Split panels: "Moisture AST Binary Tree" | "TAC / Stack VM Output"
- */
-
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "moisture_ast.h"
@@ -154,7 +141,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             int y = 14;
             int lblW = 130, inpX = 152, inpW = 670, rowH = 26, gap = 8;
 
-            /* Moisture Rule row */
             HWND hL1 = CreateWindowA("STATIC", "Moisture Rule:", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hRuleInput = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT",
@@ -164,7 +150,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL1, hUiFont); set_font_all(hRuleInput, hMonoFont);
             y += rowH + gap;
 
-            /* Values (opt) row */
             HWND hL2 = CreateWindowA("STATIC", "Values (opt):", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hValuesInput = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT",
@@ -174,7 +159,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL2, hUiFont); set_font_all(hValuesInput, hMonoFont);
             y += rowH + 10;
 
-            /* Action Buttons: Compile AST | Evaluate | Clear */
             int btnW = 216, btnH = 30;
             HWND hB1 = CreateWindowA("BUTTON", "Compile AST", WS_VISIBLE | WS_CHILD | BS_PUSHBUTTON,
                                      inpX, y, btnW, btnH, hwnd, (HMENU)IDC_BTN_COMPILE, NULL, NULL);
@@ -185,7 +169,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hB1, hUiFont); set_font_all(hB2, hUiFont); set_font_all(hB3, hUiFont);
             y += btnH + 10;
 
-            /* Pre-order */
             HWND hL3 = CreateWindowA("STATIC", "Pre-order:", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hPreOut = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
@@ -194,7 +177,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL3, hUiFont); set_font_all(hPreOut, hMonoFont);
             y += rowH + gap;
 
-            /* In-order */
             HWND hL4 = CreateWindowA("STATIC", "In-order:", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hInOut = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
@@ -203,7 +185,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL4, hUiFont); set_font_all(hInOut, hMonoFont);
             y += rowH + gap;
 
-            /* Post-order */
             HWND hL5 = CreateWindowA("STATIC", "Post-order:", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hPostOut = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
@@ -212,7 +193,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL5, hUiFont); set_font_all(hPostOut, hMonoFont);
             y += rowH + gap;
 
-            /* Result */
             HWND hL6 = CreateWindowA("STATIC", "Result:", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hResultOut = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
@@ -221,7 +201,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL6, hUiFont); set_font_all(hResultOut, hUiFont);
             y += rowH + 14;
 
-            /* Split bottom panels: Moisture AST Binary Tree | TAC / Stack VM Output */
             int panelW = 398, panelH = 290;
             HWND hH1 = CreateWindowA("STATIC", "Moisture AST Binary Tree", WS_VISIBLE | WS_CHILD,
                                      16, y, panelW, 20, hwnd, NULL, NULL, NULL);
@@ -239,7 +218,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hTreeOut, hMonoFont);
             set_font_all(hTacVmOut, hMonoFont);
 
-            /* Auto-evaluate the assignment scenario on launch */
             evaluate_current_rule();
             return 0;
         }

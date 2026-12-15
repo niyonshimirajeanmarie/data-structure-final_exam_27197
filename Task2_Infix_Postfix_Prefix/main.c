@@ -1,12 +1,3 @@
-/**
- * ============================================================================
- * Course: DATA STRUCTURES AND ALGORITHMS
- * Task 2: Infix to Postfix / Prefix Converter
- * Interactive Scientific Calculator UI & Automated Assessment Verification Driver
- * Student: NIYONSHIMIRA Jean Marie (ID: 27197) | Group B
- * ============================================================================
- */
-
 #include "stack.h"
 #include "converter.h"
 
@@ -23,9 +14,6 @@ static void run_automated_task2_questions(void) {
     printf("  PART 2: AUTOMATED EXECUTION & VERIFICATION OF TASK 2 QUESTIONS\n");
     printf("********************************************************************\n\n");
 
-    /* ---------------------------------------------------------------------
-     * Question 2.a: Array-based Stack ADT Operations
-     * --------------------------------------------------------------------- */
     printf("[Question 2.a] Array-based Stack ADT Verification:\n");
     CharStack test_stack;
     char_stack_init(&test_stack);
@@ -52,9 +40,6 @@ static void run_automated_task2_questions(void) {
     printf("  7. Current Stack State: %s\n", stack_str);
     printf(">> Stack ADT operations verified successfully!\n\n");
 
-    /* ---------------------------------------------------------------------
-     * Question 2.b: Infix to Postfix for: (A + B) * C - D / E
-     * --------------------------------------------------------------------- */
     printf("[Question 2.b] Infix to Postfix Conversion:\n");
     const char *infix1 = "(A + B) * C - D / E";
     char postfix1[256];
@@ -70,9 +55,6 @@ static void run_automated_task2_questions(void) {
         printf("Conversion failed with status: %d\n\n", st1);
     }
 
-    /* ---------------------------------------------------------------------
-     * Question 2.c: Infix to Prefix for: (A + B) * C - D / E
-     * --------------------------------------------------------------------- */
     printf("[Question 2.c] Infix to Prefix Conversion:\n");
     char prefix1[256];
     TraceLog trace_pre;
@@ -87,9 +69,6 @@ static void run_automated_task2_questions(void) {
         printf("Conversion failed with status: %d\n\n", st2);
     }
 
-    /* ---------------------------------------------------------------------
-     * Question 2.d: Evaluate Postfix: 8 4 2 * + 6 -
-     * --------------------------------------------------------------------- */
     printf("[Question 2.d] Postfix Expression Evaluation:\n");
     const char *postfix_eval = "8 4 2 * + 6 -";
     double eval_result = 0.0;
@@ -105,12 +84,8 @@ static void run_automated_task2_questions(void) {
         printf("Evaluation failed with status: %d\n\n", st3);
     }
 
-    /* ---------------------------------------------------------------------
-     * Question 2.e: Handling Underflow, Overflow, and Division by Zero
-     * --------------------------------------------------------------------- */
     printf("[Question 2.e] Edge-Case Handling & Robustness Verification:\n");
 
-    /* 1. Stack Underflow */
     printf("1. Stack Underflow Defense:\n");
     CharStack empty_s;
     char_stack_init(&empty_s);
@@ -121,7 +96,6 @@ static void run_automated_task2_questions(void) {
            (underflow_st == STACK_ERR_UNDERFLOW) ? "SAFE (Underflow Intercepted)" : "FAILED", underflow_st);
     printf("  - Evaluator Behavior: If an expression has insufficient operands (e.g. '8 +'), evaluate_postfix() catches underflow and halts safely.\n\n");
 
-    /* 2. Stack Overflow */
     printf("2. Stack Overflow Defense:\n");
     CharStack full_s;
     char_stack_init(&full_s);
@@ -136,7 +110,6 @@ static void run_automated_task2_questions(void) {
            (overflow_st == STACK_ERR_OVERFLOW) ? "SAFE (Overflow Intercepted)" : "FAILED", overflow_st);
     printf("  - System state: No buffer overflow, no stack smashing, memory integrity preserved.\n\n");
 
-    /* 3. Division by Zero */
     printf("3. Division by Zero Defense:\n");
     const char *div_zero_expr = "10 0 /";
     double bad_res = 0.0;
@@ -147,7 +120,6 @@ static void run_automated_task2_questions(void) {
            (dz_st == STACK_ERR_DIV_ZERO) ? "SAFE (Division by Zero Trapped)" : "FAILED", dz_st);
     printf("  - System state: Caught before CPU executes arithmetic division, preventing SIGFPE / crash.\n\n");
 
-    /* 4. Unary Minus & Multi-Digit Token Verification */
     printf("4. Unary Minus & Multi-Digit Number Verification:\n");
     const char *unary_infix = "(-12 + 4) * 3";
     char unary_pf[256] = {0}, unary_pre[256] = {0};
@@ -185,7 +157,7 @@ static void interactive_ui(void) {
             printf("Invalid input. Please enter a number.\n");
             continue;
         }
-        while (getchar() != '\n'); /* Flush newline */
+        while (getchar() != '\n');
 
         if (choice == 0) {
             printf("Exiting Calculator. Goodbye!\n");
@@ -292,13 +264,11 @@ static void interactive_ui(void) {
 int main(int argc, char *argv[]) {
     print_banner();
 
-    /* If --auto flag passed, run non-interactive test suite for reports/grading */
     if (argc > 1 && strcmp(argv[1], "--auto") == 0) {
         run_automated_task2_questions();
         return 0;
     }
 
-    /* Otherwise, default to full automated demonstration followed by interactive menu */
     run_automated_task2_questions();
     printf("Starting interactive user interface...\n\n");
     interactive_ui();

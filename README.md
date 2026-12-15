@@ -2,10 +2,10 @@
 
 **Student Name:** NIYONSHIMIRA Jean Marie  
 **Student ID:** 27197  
-**Group:** Group B  
+**Group:** B  
 
 
-
+---
 
 ## How to Build & Run on This PC
 
@@ -35,3 +35,5 @@ cd C:\Users\USER\Desktop\Datastricure
   ```powershell
   .\Task2_Infix_Postfix_Prefix\converter.exe --auto
   ```
+                     Thank you !! 
+                     NOTE that its for education purporse for expalanation you can reach out to me !! 

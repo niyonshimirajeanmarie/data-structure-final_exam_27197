@@ -1,17 +1,5 @@
-/**
- * ============================================================================
- * Course: DATA STRUCTURES AND ALGORITHMS
- * Task 2: Infix to Postfix / Prefix Converter
- * Implementation: Array-based Stack ADT with Overflow/Underflow Protection
- * Student: NIYONSHIMIRA Jean Marie (ID: 27197) | Group B
- * ============================================================================
- */
-
 #include "stack.h"
 
-/* -------------------------------------------------------------------------
- * CharStack Implementation
- * ------------------------------------------------------------------------- */
 void char_stack_init(CharStack *s) {
     s->top = -1;
 }
@@ -69,9 +57,6 @@ void char_stack_to_string(const CharStack *s, char *buffer, size_t buf_size) {
     snprintf(buffer + offset, buf_size - offset, "]");
 }
 
-/* -------------------------------------------------------------------------
- * NumStack Implementation
- * ------------------------------------------------------------------------- */
 void num_stack_init(NumStack *s) {
     s->top = -1;
 }
@@ -134,9 +119,6 @@ void num_stack_to_string(const NumStack *s, char *buffer, size_t buf_size) {
     snprintf(buffer + offset, buf_size - offset, "]");
 }
 
-/* -------------------------------------------------------------------------
- * TokenStack Implementation
- * ------------------------------------------------------------------------- */
 void token_stack_init(TokenStack *s) {
     s->top = -1;
 }

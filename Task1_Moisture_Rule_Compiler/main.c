@@ -1,12 +1,3 @@
-/**
- * ============================================================================
- * Course: DATA STRUCTURES AND ALGORITHMS
- * Task 1: Moisture Rule Compiler (Binary Tree AST)
- * Interactive UI & Automated Assessment Verification Driver
- * Student: NIYONSHIMIRA Jean Marie (ID: 27197) | Group B
- * ============================================================================
- */
-
 #include "moisture_ast.h"
 
 static void print_banner(void) {
@@ -29,13 +20,11 @@ static void run_automated_task1_questions(void) {
     printf("  PART 1: AUTOMATED EXECUTION & VERIFICATION OF TASK 1 QUESTIONS\n");
     printf("********************************************************************\n\n");
 
-    /* (a) Build AST for irrigation rule: (moisture < 35 || dry_soil == 1) && !soil_wet */
     printf("[Question 1.a] Constructing Binary Expression Tree (AST)\n");
     printf("Irrigation Rule: (moisture < 35 || dry_soil == 1) && !soil_wet\n");
     ASTNode *root = ast_build_scenario_tree();
     printf(">> AST successfully constructed in memory!\n\n");
 
-    /* (b) Traversals */
     printf("[Question 1.b] Binary Tree Traversals:\n");
     printf("  1. Pre-order Traversal  : ");
     ast_preorder(root);
@@ -56,7 +45,6 @@ static void run_automated_task1_questions(void) {
     print_without_cr(tree_buf);
     printf("--------------------------------------------------------------\n\n");
 
-    /* (c) Evaluation with moisture = 32, dry_soil = 0, soil_wet = 0 */
     printf("[Question 1.c] Evaluation with Scenario Sensor Readings:\n");
     Environment env;
     env_init(&env);
@@ -84,14 +72,12 @@ static void run_automated_task1_questions(void) {
     }
     printf("\n");
 
-    /* (d) Total nodes and height */
     printf("[Question 1.d] Tree Metrics:\n");
     int total_nodes = ast_count_nodes(root);
     int tree_height = ast_height(root);
     printf("  - Total Number of Nodes : %d\n", total_nodes);
     printf("  - Height of the Tree   : %d levels\n\n", tree_height);
 
-    /* Code generation (Three-Address Code & VM bytecode) */
     printf("Intermediate Representations (TAC & Stack VM Output):\n");
     printf("--------------------------------------------------------------\n");
     char tac_vm_buf[2048];
@@ -99,7 +85,6 @@ static void run_automated_task1_questions(void) {
     print_without_cr(tac_vm_buf);
     printf("--------------------------------------------------------------\n\n");
 
-    /* (e) Robust Error Handling Evidence */
     printf("[Question 1.e] Demonstration of Error Handling Robustness:\n");
     printf("Case 1: Handling Invalid Expression Syntax (e.g., '(moisture < 35')\n");
     char err_buf[256];
@@ -130,7 +115,6 @@ static void run_automated_task1_questions(void) {
     }
     printf("\n");
 
-    /* Heap cleanup demonstration */
     printf("Cleaning up scenario AST heap memory via ast_destroy()...\n");
     ast_destroy(root);
     printf(">> Heap successfully cleaned! All nodes deallocated.\n");
@@ -171,7 +155,7 @@ static void interactive_ui(void) {
             printf("Invalid input. Please enter a number.\n");
             continue;
         }
-        while (getchar() != '\n'); /* Flush newline */
+        while (getchar() != '\n');
 
         if (choice == 0) {
             printf("Exiting Moisture Rule Compiler. Goodbye!\n");
@@ -273,13 +257,11 @@ static void interactive_ui(void) {
 int main(int argc, char *argv[]) {
     print_banner();
 
-    /* If --auto flag passed, run non-interactive test suite for reports/grading */
     if (argc > 1 && strcmp(argv[1], "--auto") == 0) {
         run_automated_task1_questions();
         return 0;
     }
 
-    /* Otherwise, default to full automated demonstration followed by interactive menu */
     run_automated_task1_questions();
     printf("Starting interactive user interface...\n\n");
     interactive_ui();

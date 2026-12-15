@@ -1,14 +1,3 @@
-/**
- * ============================================================================
- * Course: DATA STRUCTURES AND ALGORITHMS
- * Task 2: Infix to Postfix / Prefix Converter
- * Implementation: Tokenizer, Shunting-Yard (Postfix/Prefix), & Postfix Evaluator
- * Supports multi-digit numbers, decimals, identifiers, unary minus ('~'),
- * operator precedence, associativity, and overflow/underflow/div-by-zero checks.
- * Student: NIYONSHIMIRA Jean Marie (ID: 27197) | Group B
- * ============================================================================
- */
-
 #include "converter.h"
 #include <ctype.h>
 #include <math.h>
@@ -74,7 +63,7 @@ bool is_operator(char c) {
 
 int get_precedence(char op) {
     switch (op) {
-        case '~': return 4; /* Unary minus (highest precedence) */
+        case '~': return 4;
         case '^': return 3;
         case '*':
         case '/':
@@ -102,16 +91,12 @@ static void append_token_text(char *out, size_t max_len, const char *tok_text) {
     }
 }
 
-/* -------------------------------------------------------------------------
- * Lexical Tokenizer (handles multi-digit numbers, decimals, identifiers,
- * parentheses, binary operators, and unary minus '~')
- * ------------------------------------------------------------------------- */
 StackStatus tokenize_infix(const char *infix, Token *out_tokens, int max_tokens, int *out_count) {
     if (!infix || !out_tokens || !out_count) return STACK_ERR_INVALID_SYNTAX;
     int count = 0;
     int len = (int)strlen(infix);
     int i = 0;
-    bool expect_operand = true; /* Tracks whether '-' is unary or binary */
+    bool expect_operand = true;
 
     while (i < len) {
         char c = infix[i];
@@ -123,7 +108,6 @@ StackStatus tokenize_infix(const char *infix, Token *out_tokens, int max_tokens,
             return STACK_ERR_OVERFLOW;
         }
 
-        /* Numbers (multi-digit & decimal) */
         if (isdigit((unsigned char)c) || (c == '.' && isdigit((unsigned char)infix[i + 1]))) {
             if (!expect_operand) return STACK_ERR_INVALID_SYNTAX;
             int start = i;
@@ -145,7 +129,6 @@ StackStatus tokenize_infix(const char *infix, Token *out_tokens, int max_tokens,
             continue;
         }
 
-        /* Identifiers (e.g. A, B, x1) */
         if (isalpha((unsigned char)c) || c == '_') {
             if (!expect_operand) return STACK_ERR_INVALID_SYNTAX;
             int start = i;
@@ -163,7 +146,6 @@ StackStatus tokenize_infix(const char *infix, Token *out_tokens, int max_tokens,
             continue;
         }
 
-        /* Left parenthesis */
         if (c == '(') {
             if (!expect_operand) return STACK_ERR_INVALID_SYNTAX;
             Token tok = {0};
@@ -175,7 +157,6 @@ StackStatus tokenize_infix(const char *infix, Token *out_tokens, int max_tokens,
             continue;
         }
 
-        /* Right parenthesis */
         if (c == ')') {
             if (expect_operand) return STACK_ERR_INVALID_SYNTAX;
             Token tok = {0};
@@ -187,12 +168,11 @@ StackStatus tokenize_infix(const char *infix, Token *out_tokens, int max_tokens,
             continue;
         }
 
-        /* Operators (+, -, *, /, %, ^) + Unary Minus detection */
         if (is_operator(c) && c != '~') {
             Token tok = {0};
             tok.type = TOKEN_OPERATOR;
             if (c == '-' && expect_operand) {
-                /* Unary minus encoded internally as '~' */
+
                 strcpy(tok.text, "~");
                 out_tokens[count++] = tok;
                 i++;
@@ -221,9 +201,6 @@ StackStatus tokenize_infix(const char *infix, Token *out_tokens, int max_tokens,
     return STACK_OK;
 }
 
-/* -------------------------------------------------------------------------
- * Infix to Postfix Conversion (Question 2.b) using TokenStack
- * ------------------------------------------------------------------------- */
 StackStatus infix_to_postfix(const char *infix, char *postfix, size_t max_len, TraceLog *trace) {
     Token tokens[MAX_TOKENS];
     int token_count = 0;
@@ -265,7 +242,7 @@ StackStatus infix_to_postfix(const char *infix, char *postfix, size_t max_len, T
             if (token_stack_is_empty(&stack)) {
                 return STACK_ERR_INVALID_SYNTAX;
             }
-            token_stack_pop(&stack, &top_tok); /* Discard '(' */
+            token_stack_pop(&stack, &top_tok);
             token_stack_to_string(&stack, stack_buf, sizeof(stack_buf));
             trace_add(trace, ")", "Discard matching '(' from stack", stack_buf, postfix);
         } else if (tok.type == TOKEN_OPERATOR) {
@@ -316,17 +293,12 @@ StackStatus infix_to_postfix(const char *infix, char *postfix, size_t max_len, T
     return STACK_OK;
 }
 
-/* -------------------------------------------------------------------------
- * Infix to Prefix Conversion (Question 2.c) using Token-Aware Reversal
- * Preserves multi-digit numbers and identifiers intact.
- * ------------------------------------------------------------------------- */
 StackStatus infix_to_prefix(const char *infix, char *prefix, size_t max_len, TraceLog *trace) {
     Token tokens[MAX_TOKENS];
     int token_count = 0;
     StackStatus lex_st = tokenize_infix(infix, tokens, MAX_TOKENS, &token_count);
     if (lex_st != STACK_OK) return lex_st;
 
-    /* Step 1: Reverse token array and swap '(' <-> ')' */
     Token rev_tokens[MAX_TOKENS];
     for (int i = 0; i < token_count; i++) {
         Token t = tokens[token_count - 1 - i];
@@ -340,7 +312,6 @@ StackStatus infix_to_prefix(const char *infix, char *prefix, size_t max_len, Tra
         rev_tokens[i] = t;
     }
 
-    /* Step 2: Modified Shunting-Yard on reversed token stream */
     TokenStack stack;
     token_stack_init(&stack);
     trace_init(trace);
@@ -432,7 +403,6 @@ StackStatus infix_to_prefix(const char *infix, char *prefix, size_t max_len, Tra
         trace_add(trace, "<EOF>", act, stack_buf, intermediate);
     }
 
-    /* Step 3: Reverse output token list to obtain final Prefix expression */
     prefix[0] = '\0';
     for (int i = out_count - 1; i >= 0; i--) {
         append_token_text(prefix, max_len, out_list[i].text);
@@ -441,10 +411,6 @@ StackStatus infix_to_prefix(const char *infix, char *prefix, size_t max_len, Tra
     return STACK_OK;
 }
 
-/* -------------------------------------------------------------------------
- * Postfix Evaluation (Question 2.d) using NumStack
- * Supports +, -, *, /, %, ^, and unary minus '~'
- * ------------------------------------------------------------------------- */
 StackStatus evaluate_postfix(const char *postfix, double *result, TraceLog *trace) {
     NumStack stack;
     num_stack_init(&stack);
@@ -464,7 +430,7 @@ StackStatus evaluate_postfix(const char *postfix, double *result, TraceLog *trac
             char act[128];
 
             if (op == '~') {
-                /* Unary negation */
+
                 double op1;
                 if (num_stack_pop(&stack, &op1) != STACK_OK) {
                     return STACK_ERR_UNDERFLOW;

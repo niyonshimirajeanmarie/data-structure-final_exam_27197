@@ -1,16 +1,3 @@
-/**
- * ============================================================================
- * Course: DATA STRUCTURES AND ALGORITHMS
- * Task 2: Infix to Postfix / Prefix Converter - Native Win32 Desktop UI
- * Student: NIYONSHIMIRA Jean Marie (ID: 27197) | Group B
- * ============================================================================
- * Matches the required GUI layout from the assignment specification:
- *   - Infix expression input
- *   - [Convert]  [Evaluate]  [Clear] buttons
- *   - Postfix, Prefix, Result output fields
- *   - "Stack steps (infix to postfix)" trace panel
- */
-
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "stack.h"
@@ -55,7 +42,7 @@ static void handle_convert(bool also_evaluate) {
 
     StackStatus st_post = infix_to_postfix(infix, postfix, sizeof(postfix), &trace_post);
     if (st_post != STACK_OK) {
-        /* If user entered a direct space-separated postfix expression (e.g. "8 4 2 * + 6 -"), evaluate it directly */
+
         if (also_evaluate) {
             double val = 0.0;
             StackStatus st_dir = evaluate_postfix(infix, &val, &trace_eval);
@@ -92,7 +79,6 @@ static void handle_convert(bool also_evaluate) {
         return;
     }
 
-    /* Evaluate postfix; if expression is symbolic (like (A + B) * C - D / E), run scenario sample 8 4 2 * + 6 - */
     double val = 0.0;
     StackStatus st_eval = evaluate_postfix(postfix, &val, &trace_eval);
     if (st_eval == STACK_OK) {
@@ -111,7 +97,7 @@ static void handle_convert(bool also_evaluate) {
         set_ctrl_text(hResultOut, status_to_message(st_eval));
         set_ctrl_text(hStepsOut, trace_buf);
     } else {
-        /* Symbolic variables detected -> run scenario numerical evaluation sample (8 4 2 * + 6 -) */
+
         const char *sample_pf = "8 4 2 * + 6 -";
         double sample_val = 0.0;
         if (evaluate_postfix(sample_pf, &sample_val, &trace_eval) == STACK_OK) {
@@ -157,7 +143,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             int y = 16;
             int lblW = 135, inpX = 158, inpW = 640, rowH = 26, gap = 8;
 
-            /* Infix expression row */
             HWND hL1 = CreateWindowA("STATIC", "Infix expression:", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hInfixInput = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "(A + B) * C - D / E",
@@ -166,7 +151,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL1, hUiFont); set_font_all(hInfixInput, hMonoFont);
             y += rowH + 10;
 
-            /* Action buttons: Convert | Evaluate | Clear */
             int btnW = 206, btnH = 30;
             HWND hB1 = CreateWindowA("BUTTON", "Convert", WS_VISIBLE | WS_CHILD | BS_PUSHBUTTON,
                                      inpX, y, btnW, btnH, hwnd, (HMENU)IDC_BTN_CONVERT, NULL, NULL);
@@ -177,7 +161,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hB1, hUiFont); set_font_all(hB2, hUiFont); set_font_all(hB3, hUiFont);
             y += btnH + 12;
 
-            /* Postfix */
             HWND hL2 = CreateWindowA("STATIC", "Postfix:", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hPostfixOut = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
@@ -186,7 +169,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL2, hUiFont); set_font_all(hPostfixOut, hMonoFont);
             y += rowH + gap;
 
-            /* Prefix */
             HWND hL3 = CreateWindowA("STATIC", "Prefix:", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hPrefixOut = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
@@ -195,7 +177,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL3, hUiFont); set_font_all(hPrefixOut, hMonoFont);
             y += rowH + gap;
 
-            /* Result */
             HWND hL4 = CreateWindowA("STATIC", "Result:", WS_VISIBLE | WS_CHILD | SS_RIGHT,
                                      12, y + 4, lblW, 20, hwnd, NULL, NULL, NULL);
             hResultOut = CreateWindowExA(WS_EX_CLIENTEDGE, "EDIT", "",
@@ -204,7 +185,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             set_font_all(hL4, hUiFont); set_font_all(hResultOut, hUiFont);
             y += rowH + 16;
 
-            /* Stack steps panel */
             HWND hHeader = CreateWindowA("STATIC", "Stack steps (infix to postfix)", WS_VISIBLE | WS_CHILD,
                                          18, y, 400, 20, hwnd, NULL, NULL, NULL);
             set_font_all(hHeader, hUiFont);
@@ -215,7 +195,6 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                                         18, y, 780, 300, hwnd, (HMENU)IDC_STEPS_OUT, NULL, NULL);
             set_font_all(hStepsOut, hMonoFont);
 
-            /* Run initial scenario conversion & evaluation on launch */
             handle_convert(true);
             return 0;
         }

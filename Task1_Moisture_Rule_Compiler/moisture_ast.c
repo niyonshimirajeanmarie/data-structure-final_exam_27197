@@ -1,20 +1,8 @@
-/**
- * ============================================================================
- * Course: DATA STRUCTURES AND ALGORITHMS
- * Task 1: Moisture Rule Compiler (Binary Tree AST)
- * Implementation of AST, Parser, Traversals, Evaluator, and Code Generator
- * Student: NIYONSHIMIRA Jean Marie (ID: 27197) | Group B
- * ============================================================================
- */
-
 #include "moisture_ast.h"
 #include <ctype.h>
 
 #define COUNT_SPACE 6
 
-/* -------------------------------------------------------------------------
- * AST Node Allocation & Destruction
- * ------------------------------------------------------------------------- */
 ASTNode* ast_create_operator(const char *op, ASTNode *left, ASTNode *right) {
     ASTNode *node = (ASTNode*)malloc(sizeof(ASTNode));
     if (!node) {
@@ -66,61 +54,41 @@ void ast_destroy(ASTNode *root) {
     free(root);
 }
 
-/* -------------------------------------------------------------------------
- * Scenario AST Construction
- * Rule: (moisture < 35 || dry_soil == 1) && !soil_wet
- * ------------------------------------------------------------------------- */
 ASTNode* ast_build_scenario_tree(void) {
-    /* Subtree 1: moisture < 35 */
+
     ASTNode *n_moisture = ast_create_identifier("moisture");
     ASTNode *n_35 = ast_create_number(35);
     ASTNode *n_lt = ast_create_operator("<", n_moisture, n_35);
 
-    /* Subtree 2: dry_soil == 1 */
     ASTNode *n_dry = ast_create_identifier("dry_soil");
     ASTNode *n_1 = ast_create_number(1);
     ASTNode *n_eq = ast_create_operator("==", n_dry, n_1);
 
-    /* Disjunction: (moisture < 35 || dry_soil == 1) */
     ASTNode *n_or = ast_create_operator("||", n_lt, n_eq);
 
-    /* Unary NOT: !soil_wet */
     ASTNode *n_soil_wet = ast_create_identifier("soil_wet");
     ASTNode *n_not = ast_create_operator("!", n_soil_wet, NULL);
 
-    /* Root Conjunction: (left) && (right) */
     ASTNode *root = ast_create_operator("&&", n_or, n_not);
 
     return root;
 }
 
-/* -------------------------------------------------------------------------
- * Recursive Descent Lexer & Parser
- * Grammar:
- *   Expr       := OrExpr
- *   OrExpr     := AndExpr ( '||' AndExpr )*
- *   AndExpr    := EqExpr ( '&&' EqExpr )*
- *   EqExpr     := RelExpr ( ('==' | '!=') RelExpr )*
- *   RelExpr    := UnaryExpr ( ('<' | '<=' | '>' | '>=') UnaryExpr )*
- *   UnaryExpr  := '!' UnaryExpr | Primary
- *   Primary    := NUMBER | IDENTIFIER | '(' Expr ')'
- * ------------------------------------------------------------------------- */
-
 typedef enum {
     TOK_EOF,
     TOK_NUM,
     TOK_IDENT,
-    TOK_OR,       /* || */
-    TOK_AND,      /* && */
-    TOK_EQ,       /* == */
-    TOK_NEQ,      /* != */
-    TOK_LT,       /* <  */
-    TOK_LTE,      /* <= */
-    TOK_GT,       /* >  */
-    TOK_GTE,      /* >= */
-    TOK_NOT,      /* !  */
-    TOK_LPAREN,   /* (  */
-    TOK_RPAREN,   /* )  */
+    TOK_OR,
+    TOK_AND,
+    TOK_EQ,
+    TOK_NEQ,
+    TOK_LT,
+    TOK_LTE,
+    TOK_GT,
+    TOK_GTE,
+    TOK_NOT,
+    TOK_LPAREN,
+    TOK_RPAREN,
     TOK_UNKNOWN
 } TokenKind;
 
@@ -167,7 +135,6 @@ static void parser_next_token(Parser *p) {
         return;
     }
 
-    /* Single or double char operators */
     if (c == '|' && p->src[p->cursor + 1] == '|') {
         p->current.kind = TOK_OR;
         strcpy(p->current.text, "||");
@@ -235,7 +202,6 @@ static void parser_next_token(Parser *p) {
         return;
     }
 
-    /* Numbers */
     if (isdigit((unsigned char)c)) {
         int start = p->cursor;
         while (isdigit((unsigned char)p->src[p->cursor])) {
@@ -250,7 +216,6 @@ static void parser_next_token(Parser *p) {
         return;
     }
 
-    /* Identifiers: [a-zA-Z_][a-zA-Z0-9_]* */
     if (isalpha((unsigned char)c) || c == '_') {
         int start = p->cursor;
         while (isalnum((unsigned char)p->src[p->cursor]) || p->src[p->cursor] == '_') {
@@ -264,13 +229,11 @@ static void parser_next_token(Parser *p) {
         return;
     }
 
-    /* Unknown symbol */
     p->current.kind = TOK_UNKNOWN;
     snprintf(p->current.text, sizeof(p->current.text), "%c", c);
     p->cursor++;
 }
 
-/* Forward declarations */
 static ASTNode* parse_or(Parser *p);
 static ASTNode* parse_and(Parser *p);
 static ASTNode* parse_eq(Parser *p);
@@ -415,9 +378,6 @@ ASTNode* ast_parse_expression(const char *expr, char *err_msg, size_t err_size) 
     return tree;
 }
 
-/* -------------------------------------------------------------------------
- * Traversals
- * ------------------------------------------------------------------------- */
 void ast_preorder(const ASTNode *root) {
     if (!root) return;
     printf("%s ", root->value);
@@ -455,7 +415,6 @@ void ast_postorder(const ASTNode *root) {
     printf("%s ", root->value);
 }
 
-/* Visual 2D ASCII Tree Layout (Reverse In-Order display) */
 void ast_print_visual(const ASTNode *root, int space) {
     if (!root) return;
     space += COUNT_SPACE;
@@ -478,9 +437,6 @@ void ast_print_visual(const ASTNode *root, int space) {
     ast_print_visual(root->left, space);
 }
 
-/* -------------------------------------------------------------------------
- * Tree Metrics: Node Count and Height
- * ------------------------------------------------------------------------- */
 int ast_count_nodes(const ASTNode *root) {
     if (!root) return 0;
     return 1 + ast_count_nodes(root->left) + ast_count_nodes(root->right);
@@ -493,9 +449,6 @@ int ast_height(const ASTNode *root) {
     return 1 + (left_h > right_h ? left_h : right_h);
 }
 
-/* -------------------------------------------------------------------------
- * Environment (Symbol Table)
- * ------------------------------------------------------------------------- */
 void env_init(Environment *env) {
     env->count = 0;
 }
@@ -535,9 +488,6 @@ void env_print(const Environment *env) {
     printf("+----------------------+------------+\n");
 }
 
-/* -------------------------------------------------------------------------
- * AST Evaluation
- * ------------------------------------------------------------------------- */
 ASTErrorCode ast_evaluate(const ASTNode *root, const Environment *env, int *out_result, char *unbound_var) {
     if (!root) {
         *out_result = 0;
@@ -562,7 +512,6 @@ ASTErrorCode ast_evaluate(const ASTNode *root, const Environment *env, int *out_
         return AST_SUCCESS;
     }
 
-    /* Unary NOT */
     if (strcmp(root->value, "!") == 0) {
         int val = 0;
         ASTErrorCode err = ast_evaluate(root->left, env, &val, unbound_var);
@@ -571,7 +520,6 @@ ASTErrorCode ast_evaluate(const ASTNode *root, const Environment *env, int *out_
         return AST_SUCCESS;
     }
 
-    /* Binary Operators */
     int left_val = 0, right_val = 0;
     ASTErrorCode err = ast_evaluate(root->left, env, &left_val, unbound_var);
     if (err != AST_SUCCESS) return err;
@@ -602,9 +550,6 @@ ASTErrorCode ast_evaluate(const ASTNode *root, const Environment *env, int *out_
     return AST_SUCCESS;
 }
 
-/* -------------------------------------------------------------------------
- * Intermediate Code Generation: Three-Address Code (TAC) & Bytecode
- * ------------------------------------------------------------------------- */
 static int emit_tac(const ASTNode *root, int *temp_counter) {
     if (!root) return -1;
 
@@ -668,9 +613,6 @@ void ast_generate_bytecode(const ASTNode *root) {
     printf("  HALT_EVAL\n");
 }
 
-/* -------------------------------------------------------------------------
- * String-Buffered Helpers for GUI & Structured Output (PDF Layout Match)
- * ------------------------------------------------------------------------- */
 static void buf_append(char *buf, size_t size, const char *text) {
     if (!buf || size == 0 || !text) return;
     size_t len = strlen(buf);
@@ -702,12 +644,11 @@ bool env_parse_string(Environment *env, const char *input, char *err_msg, size_t
             char *name = tok;
             char *val_str = eq + 1;
 
-            /* Trim trailing spaces from name */
             char *end_name = name + strlen(name) - 1;
             while (end_name >= name && isspace((unsigned char)*end_name)) {
                 *end_name-- = '\0';
             }
-            /* Trim spaces from val_str */
+
             while (*val_str && isspace((unsigned char)*val_str)) val_str++;
             char *end_val = val_str + strlen(val_str) - 1;
             while (end_val >= val_str && isspace((unsigned char)*end_val)) {
